@@ -54,3 +54,50 @@ Done. Remaining image data copied successfully.
 ```
 
 **Result:** Secret message successfully encoded into `default_stego.bmp` using the LSB technique.
+
+
+
+### 2. Decoding Process
+
+**Command:**
+```bash
+./a.out -d stego.bmp output.txt
+```
+
+**Output:**
+
+```text
+Validating decode arguments...
+Done. All arguments validated successfully.
+
+Opening stego image...
+Stego image opened successfully: stego.bmp
+Done. Stego image opened successfully.
+
+<----- Starting decoding process ----->
+
+Decoding magic string...
+Done. Magic string decoded successfully.
+Decoded magic string = #*
+Magic string verified successfully.
+Decoding secret file extension...
+Decoded extension size = 4
+Decoded extension = .txt
+Output file name = output.txt.txt
+Done. Secret file extension decoded successfully.
+Decoding secret file size...
+Decoded secret file size = 9 bytes
+Done. Secret file size decoded successfully.
+Decoding secret file data...
+Done. Secret file data decoded successfully.
+
+<----- Decoding completed successfully. Secret file created: output.txt.txt ----->
+```
+
+**Result:** Secret message successfully decoded from `stego.bmp`.
+
+### Project Output
+
+- `default_stego.bmp` – Encoded image generated during encoding.
+- `stego.bmp` – Image used for decoding.
+- `output.txt.txt` – Successfully decoded secret file.
